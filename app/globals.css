@@ -1,0 +1,236 @@
+:root {
+  --bg: #0b0f19;
+  --card-bg: rgba(21, 28, 41, 0.86);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.6);
+  --accent: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --danger: #f87171;
+  --success: #34d399;
+  --pending: #fbbf24;
+  color-scheme: dark;
+  font-feature-settings: "tnum" 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #1f2937 0%, #0b0f19 60%);
+  color: var(--text);
+}
+
+body {
+  font-family: var(--font-inter, "Inter"), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.page {
+  width: min(1100px, 92vw);
+  padding: 4rem 0 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.hero {
+  display: grid;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  margin: 0;
+}
+
+.hero p {
+  color: var(--muted);
+  margin: 0 auto;
+  max-width: 48ch;
+  line-height: 1.6;
+  font-size: 1.05rem;
+}
+
+.playground-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.playground-header {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.playground-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.playground-header p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.scenario-selector {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.chip-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.run-button {
+  justify-self: start;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.run-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.35);
+}
+
+.results-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.result-card {
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.4rem;
+  display: grid;
+  gap: 0.9rem;
+  background: rgba(14, 20, 31, 0.7);
+  transition: border-color 0.2s ease;
+}
+
+.result-card:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.result-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.result-name {
+  font-weight: 600;
+}
+
+.status-badge {
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  color: var(--muted);
+}
+
+.result-description {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.result-details {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.result-details div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.result-details dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--muted);
+}
+
+.result-details dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.status-pass .status-badge {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--success);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.status-fail .status-badge {
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.status-pending .status-badge {
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--pending);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+@media (max-width: 640px) {
+  .playground-card {
+    padding: 1.6rem;
+  }
+
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}
